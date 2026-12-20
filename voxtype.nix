@@ -11,7 +11,13 @@
 let
   voxtype = inputs.voxtype.packages.${pkgs.stdenv.hostPlatform.system};
   # Not `default`: that build is Whisper-only. onnx-cuda falls back to CPU.
-  package = if config.hardware.nvidia.enabled then voxtype.onnx-cuda else voxtype.onnx;
+  variant = if config.hardware.nvidia.enabled then "onnx-cuda" else "onnx";
+  # Nixpkgs builds onig_sys against system Oniguruma. Add it to the Rust
+  # build, retaining upstream's wrapper and ONNX runtime selection.
+  unwrapped = voxtype."voxtype-${variant}-unwrapped".overrideAttrs (old: {
+    buildInputs = old.buildInputs ++ [ pkgs.oniguruma ];
+  });
+  package = voxtype.${variant}.overrideAttrs { paths = [ unwrapped ]; };
 
   # Parakeet TDT 0.6B v3 (int8), pinned to an upstream commit. Only the files
   # the loader reads; nemo128.onnx is unused (features are computed natively).
