@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
@@ -8,20 +7,7 @@
 
 let
   c = import ./colors.nix;
-  # Tauon follows the fast-moving pin without overlaying the system libraries.
-  latest = import inputs.nixpkgs-latest {
-    inherit (pkgs.stdenv.hostPlatform) system;
-    config = pkgs.config;
-  };
-  # nixpkgs' tauon uses __structuredAttrs, so its makeWrapperArgs reach the
-  # wrapper unexpanded (literal '$GI_TYPELIB_PATH', '$out') and GI typelibs
-  # such as Pango are not found. Expand them before wrapPythonPrograms runs.
-  tauon = latest.tauon.overrideAttrs (old: {
-    preFixup = (old.preFixup or "") + ''
-      makeWrapperArgs=("''${makeWrapperArgs[@]//'$GI_TYPELIB_PATH'/$GI_TYPELIB_PATH}")
-      makeWrapperArgs=("''${makeWrapperArgs[@]//'$out'/$out}")
-    '';
-  });
+  inherit (pkgs) tauon;
   elementNightly = import ./element-nightly.nix { inherit pkgs; };
   hermesDesktop = import ./hermes-desktop.nix { inherit pkgs; };
   tastytrade = import ./tastytrade.nix { inherit pkgs; };

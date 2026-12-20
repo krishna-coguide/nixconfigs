@@ -1,15 +1,4 @@
-{
-  inputs,
-  lib,
-  pkgs,
-  ...
-}:
-let
-  latest = import inputs.nixpkgs-latest {
-    inherit (pkgs.stdenv.hostPlatform) system;
-    inherit (pkgs) config;
-  };
-in
+{ lib, pkgs, ... }:
 {
   # Keep resolvectl available on both hosts. NixOS wires NetworkManager and
   # /etc/resolv.conf to resolved; DHCP/VPNs still supply the upstream DNS.
@@ -58,11 +47,8 @@ in
     };
   };
 
-  programs.mtr = {
-    enable = true;
-    package = latest.mtr;
-  };
-  environment.systemPackages = with latest; [
+  programs.mtr.enable = true;
+  environment.systemPackages = with pkgs; [
     wireguard-tools # wg and wg-quick; no interfaces or credentials are configured.
     openvpn
     iperf3

@@ -382,10 +382,8 @@ Linux AppImage bundles Hermes Agent. To update it, check the redirect from
 `https://hermesagent.com/download/linux`, refresh the release URL and hash in
 `hermes-desktop.nix`, then run `nix build --no-link .#hermes-desktop`.
 
-**Tauon** is installed for `dev` from `nixpkgs-latest` (`nixpkgs-unstable`), with the
-exact snapshot recorded in `flake.lock`. The current pin provides **12.1.0**;
-newer upstream releases arrive once packaged and built in `nixpkgs-unstable`. It advances through
-the existing daily input-update workflow. Launch `tauon` or choose **Tauon**
+**Tauon** follows the same `nixos-unstable` snapshot as the rest of the desktop.
+Launch `tauon` or choose **Tauon**
 in the application launcher after applying; existing MIME defaults are unchanged.
 
 Neovim uses [krishna-coguide/nvim-dots](https://github.com/krishna-coguide/nvim-dots) as an ordinary **Git checkout at `~/.config/nvim`**, owned by `dev`. Edit, commit, pull and push there; Lazy updates the tracked `lazy-lock.json` in place. Lua, AstroNvim, Lazy, Mason, plugins and keymaps are unchanged. No Nixvim, replacement loader or plugin-manager migration.

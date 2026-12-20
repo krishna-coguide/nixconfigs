@@ -46,7 +46,7 @@ in
       hardware.nvidia-container-toolkit.enable = lib.mkDefault config.virtualisation.podman.enable;
       environment.systemPackages =
         sdk.packages
-        ++ [ pkgs.nvtopPackages.nvidia ]
+        ++ [ pkgs.nvtop ]
         ++ lib.optional config.hardware.nvidia-container-toolkit.enable config.hardware.nvidia-container-toolkit.package;
       environment.variables.CUDA_PATH = "${sdk.toolkit}";
 
