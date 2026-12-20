@@ -24,7 +24,7 @@ Flat, explicit NixOS modules with locked inputs. Required setup belongs here—n
 | `desktop-test.nix`, `desktop-test.py`, `audit-desktop.sh` | Disposable graphical/PAM/audio/scaling audit |
 | `workstation.nix`, `greeter-theme.nix`, `appearance-test.nix` | Local hardware/SDDM integration, Wi-Fi Display networking, One Ring login theme and isolated rendering/font check |
 | `libvirt.nix` | Laptop-only libvirt/KVM host with virt-manager, emulated TPM and SPICE USB redirection |
-| `voxtype.nix` | Laptop-only local push-to-talk dictation (Voxtype, Parakeet); CUDA build only where `nvidia.nix` enables the driver |
+| `voxtype.nix`, `voxtype-worker.nix` | Laptop-only local push-to-talk dictation (Voxtype, Cohere Transcribe 2.0 Nano) |
 | `nvidia.nix`, `cuda.nix`, `cuda-check.cu`, `nvidia-test.nix`, [NVIDIA.md](NVIDIA.md) | NVIDIA driver switched on automatically for Ada or newer GPUs, newest CUDA SDK/cuDNN, Podman CDI, detection check and GPU setup guide |
 | [DESKTOP.md](DESKTOP.md) | Live audit, wallpaper provenance, JaKooLit comparison and explicit feature-completion plan |
 | [`templates/agent/`](templates/agent/README.md), `agent-template-test.nix` | Copyable DSH devShell example, built-in Bubblewrap sandbox guide and offline example check |
@@ -255,7 +255,9 @@ torsocks curl --fail --show-error --max-time 60 https://check.torproject.org/api
 
 ### Dictation (laptop only)
 
-`voxtype.nix` runs the Voxtype user daemon with the Parakeet TDT 0.6B v3 int8 model, fetched from a pinned Hugging Face commit into the store. The Copilot key (bound in `hyprland.lua`) starts and stops a recording, and the transcript is typed with `wtype`, falling back to the clipboard. Everything stays on the machine. The model loads only while transcribing and is freed afterwards, so the idle daemon stays small. Hosts where `nvidia.nix` enabled the driver (`hardware.nvidia.enabled`) get the CUDA build, which falls back to CPU. No CUDA binary cache is configured, so the first build on such a host compiles ONNX Runtime from source. The input follows upstream's release branch, so the daily update moves it to each new release.
+The Copilot key (bound in `hyprland.lua`) toggles local English dictation. Voxtype types the transcript with `wtype`, falling back to the clipboard. The user service loads Cohere Transcribe 2.0 Nano (Q8_0 GGUF) on demand with two CPU threads and releases it after transcription. Audio stays on the laptop.
+
+`voxtype.nix` pins the model by revision and hash. The daemon uses `VOXTYPE_GGUF_WORKER` to select a worker built with transcribe.cpp 0.6.0. Voxtype 1.3.2's bundled 0.2.3 worker rejects this model. When updating Voxtype, test transcription before removing `voxtype-worker.nix` or the Home Manager engine enum extension.
 
 ## Build and apply
 
