@@ -382,7 +382,11 @@ Manual refresh: `nix flake update`, review `flake.lock`, then check/build. `syst
 from a terminal or choose **Hermes Desktop** in the launcher. The official
 Linux AppImage bundles Hermes Agent. Nix removes that payload and selects
 Desktop's Light mode so the client uses a remote gateway without installing a
-local CLI or starting a local agent. To update it, check the redirect from
+local CLI or starting a local agent. On Wayland the launcher uses native Ozone.
+For a private gateway CA, Node reads `~/.config/hermes-desktop/ca.crt` and
+Chromium uses the app-specific NSS database under
+`~/.local/share/hermes-desktop/pki/nssdb`. Keep credentials out of Nix.
+To update it, check the redirect from
 `https://hermesagent.com/download/linux`, refresh the release URL and hash in
 `hermes-desktop.nix`, then run `nix build --no-link .#hermes-desktop`.
 
