@@ -380,7 +380,9 @@ Manual refresh: `nix flake update`, review `flake.lock`, then check/build. `syst
 
 **Hermes Desktop** is installed for `dev` on the laptop. Launch `hermes-desktop`
 from a terminal or choose **Hermes Desktop** in the launcher. The official
-Linux AppImage bundles Hermes Agent. To update it, check the redirect from
+Linux AppImage bundles Hermes Agent. Nix removes that payload and selects
+Desktop's Light mode so the client uses a remote gateway without installing a
+local CLI or starting a local agent. To update it, check the redirect from
 `https://hermesagent.com/download/linux`, refresh the release URL and hash in
 `hermes-desktop.nix`, then run `nix build --no-link .#hermes-desktop`.
 
