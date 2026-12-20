@@ -1,12 +1,15 @@
 # Official Nightly binary, pinned like the other external application sources.
 # Keep its matching Electron/native modules together; do not disable the sandbox.
 { pkgs }:
+let
+  version = "2026121901";
+in
 pkgs.stdenv.mkDerivation {
   pname = "element-nightly";
-  version = "2026102201";
+  inherit version;
   src = pkgs.fetchurl {
-    url = "https://packages.element.io/debian/pool/main/e/element-nightly/element-nightly_2026102201_amd64.deb";
-    hash = "sha256-DYkWWp9gioIX/KC4G5rk3bd9B2E58ae1DZ1PghRhjkI=";
+    url = "https://packages.element.io/debian/pool/main/e/element-nightly/element-nightly_${version}_amd64.deb";
+    hash = "sha256-UqG03H22FW0mbkZ4l/YYBVnJ8h54wbxuBhUwH/PjX68=";
   };
   nativeBuildInputs = with pkgs; [
     dpkg

@@ -25,9 +25,9 @@ let
   elementNightly = import ./element-nightly.nix { inherit pkgs; };
   tastytrade = import ./tastytrade.nix { inherit pkgs; };
   browserAddon = pkgs.fetchurl {
-    name = "keepassxc-browser-1.10.4.1.xpi";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5078406/keepassxc_browser-1.10.4.1.xpi";
-    sha256 = "ae41157a3f017b0773abba2097d5b0056241631d0a38ad36d68d0b24b1a409c1";
+    name = "keepassxc-browser-1.10.5.xpi";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5433959/keepassxc_browser-1.10.5.xpi";
+    hash = "sha256-n9eMmnHZmP5ml220uqUaZdMXouuHB1+5BAzr03VXEME=";
   };
   keepassDefaults = (pkgs.formats.ini { }).generate "keepassxc-defaults.ini" {
     General = {
