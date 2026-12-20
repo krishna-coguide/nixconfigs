@@ -12,12 +12,21 @@ let
     inherit pkgs;
     worker = voxtype.gguf-worker;
   };
-  # Nixpkgs builds onig_sys against system Oniguruma. Add it to the Rust
-  # build, retaining upstream's wrapper and runtime dependencies.
-  unwrapped = voxtype.voxtype-onnx-unwrapped.overrideAttrs (old: {
-    buildInputs = old.buildInputs ++ [ pkgs.oniguruma ];
+  # The base package supports Cohere GGUF without pulling in ONNX Runtime.
+  # Nixpkgs links the Rust crates against system libraries. Avoid full LTO
+  # across the auxiliary binaries to keep laptop build memory bounded.
+  unwrapped = voxtype.voxtype-unwrapped.overrideAttrs (old: {
+    buildInputs = old.buildInputs ++ [
+      pkgs.oniguruma
+      pkgs.sqlite
+    ];
+    CARGO_PROFILE_RELEASE_LTO = "false";
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+    postInstall = old.postInstall + ''
+      ln -sfn ${worker}/bin/voxtype-gguf-worker "$out/bin/voxtype-gguf-worker"
+    '';
   });
-  package = voxtype.onnx.overrideAttrs { paths = [ unwrapped ]; };
+  package = voxtype.default.overrideAttrs { paths = [ unwrapped ]; };
   revision = "e964315c3683c5c767418452ccce0819f455ac11";
   model = pkgs.fetchurl {
     url = "https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/${revision}/cohere-transcribe-2.0-nano-Q8_0.gguf";
@@ -30,9 +39,6 @@ in
       inputs.voxtype.homeManagerModules.default
       # The CLI supports Cohere but the upstream module's enum predates it.
       { options.programs.voxtype.engine = lib.mkOption { type = lib.types.enum [ "cohere" ]; }; }
-    ];
-    systemd.user.services.voxtype.Service.Environment = [
-      "VOXTYPE_GGUF_WORKER=${worker}/bin/voxtype-gguf-worker"
     ];
     programs.voxtype = {
       enable = true;

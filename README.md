@@ -257,7 +257,7 @@ torsocks curl --fail --show-error --max-time 60 https://check.torproject.org/api
 
 The Copilot key (bound in `hyprland.lua`) toggles local English dictation. Voxtype types the transcript with `wtype`, falling back to the clipboard. The user service loads Cohere Transcribe 2.0 Nano (Q8_0 GGUF) on demand with two CPU threads and releases it after transcription. Audio stays on the laptop.
 
-`voxtype.nix` pins the model by revision and hash. The daemon uses `VOXTYPE_GGUF_WORKER` to select a worker built with transcribe.cpp 0.6.0. Voxtype 1.3.2's bundled 0.2.3 worker rejects this model. When updating Voxtype, test transcription before removing `voxtype-worker.nix` or the Home Manager engine enum extension.
+`voxtype.nix` pins the model by revision and hash. The CLI and daemon use a worker built with transcribe.cpp 0.6.0, installed beside the Voxtype binary. Voxtype 1.3.2's bundled 0.2.3 worker rejects this model. When updating Voxtype, test transcription before removing `voxtype-worker.nix` or the Home Manager engine enum extension.
 
 ## Build and apply
 
