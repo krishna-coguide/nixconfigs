@@ -71,6 +71,9 @@
       packages.x86_64-linux.element-nightly = import ./element-nightly.nix {
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
       };
+      packages.x86_64-linux.hermes-desktop = import ./hermes-desktop.nix {
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      };
       packages.x86_64-linux.tastytrade = import ./tastytrade.nix {
         pkgs = import nixpkgs {
           system = "x86_64-linux";

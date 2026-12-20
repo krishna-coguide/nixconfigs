@@ -16,7 +16,7 @@ Flat, explicit NixOS modules with locked inputs. Required setup belongs here—n
 | `tools.nix`, `network.nix` | Development toolkit, terminal/shell, rootless Podman, VPN/proxy clients, local Tor service and network diagnostics |
 | `colors.nix`, `wallpaper.nix`, `wallpaper.png`, `wallpaper.svg` | Shared One Ring palette, local wallpaper image and original fallback artwork |
 | `desktop.nix`, `hyprland.lua`, `anyrun.css`, `swaync.css`, `desktop-help.py`, `desktop-actions.py` | Session/bar, launchers, described help, capture, clipboard, notifications, lock/idle and styling |
-| `apps.nix`, `element-nightly.nix` | Firefox ESR, Tor Browser, KeePassXC, Thunderbird, Steam, pinned Element Nightly, Slack, Tauon, GNOME Network Displays, file/media viewers and MIME defaults |
+| `apps.nix`, `element-nightly.nix`, `hermes-desktop.nix`, `tastytrade.nix` | Hermes Desktop, tastytrade, Firefox ESR, Tor Browser, KeePassXC, Thunderbird, Steam, pinned Element Nightly, Slack, Tauon, GNOME Network Displays, file/media viewers and MIME defaults |
 | `neovim.nix`, `neovim-test.lua` | Neovim, the dev-owned `~/.config/nvim` dotfiles checkout and opt-in native runtime audit |
 | `updates.nix`, `update-system.sh`, `update-test.py` | Shared dev-owned checkouts, daily boot-staged updates and failure/concurrency regression tests |
 | `switch-system.sh`, `switch-test.py` | Same installed manual apply/preview command on both hosts, with host identity supplied by Nix |
@@ -375,6 +375,12 @@ sudo less /var/cache/nixos-update/last-success
 Manual refresh: `nix flake update`, review `flake.lock`, then check/build. `system.stateVersion` / `home.stateVersion` remain `26.05`: they govern compatibility, not package freshness. Channels are disabled; the Nixpkgs registry and `<nixpkgs>` lookup follow the locked system input.
 
 ## Editor and application data
+
+**Hermes Desktop** is installed for `dev` on the laptop. Launch `hermes-desktop`
+from a terminal or choose **Hermes Desktop** in the launcher. The official
+Linux AppImage bundles Hermes Agent. To update it, check the redirect from
+`https://hermesagent.com/download/linux`, refresh the release URL and hash in
+`hermes-desktop.nix`, then run `nix build --no-link .#hermes-desktop`.
 
 **Tauon** is installed for `dev` from `nixpkgs-latest` (`nixpkgs-unstable`), with the
 exact snapshot recorded in `flake.lock`. The current pin provides **12.1.0**;

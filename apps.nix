@@ -23,6 +23,7 @@ let
     '';
   });
   elementNightly = import ./element-nightly.nix { inherit pkgs; };
+  hermesDesktop = import ./hermes-desktop.nix { inherit pkgs; };
   tastytrade = import ./tastytrade.nix { inherit pkgs; };
   browserAddon = pkgs.fetchurl {
     name = "keepassxc-browser-1.10.5.xpi";
@@ -132,6 +133,7 @@ in
       file-roller
       imv
       tauon
+      hermesDesktop
       # Electron does not reliably detect a keyring under Hyprland. Use the
       # KeePassXC Secret Service explicitly; never fall back to basic_text.
       elementNightly
