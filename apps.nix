@@ -11,7 +11,11 @@ let
   elementNightly = import ./element-nightly.nix { inherit pkgs; };
   hermesDesktop = import ./hermes-desktop.nix { inherit pkgs; };
   tastytrade = import ./tastytrade.nix { inherit pkgs; };
-  tigerVncFit = import ./tigervnc-fit.nix { inherit pkgs; };
+  # GTK-VNC scales locally. Don't negotiate a new server resolution on tile changes.
+  vncFit = pkgs.writeShellScriptBin "vnc-fit" ''
+    export GDK_BACKEND=wayland
+    exec ${pkgs.virt-viewer}/bin/remote-viewer --auto-resize=never "$@"
+  '';
   browserAddon = pkgs.fetchurl {
     name = "keepassxc-browser-1.10.5.xpi";
     url = "https://addons.mozilla.org/firefox/downloads/file/5433959/keepassxc_browser-1.10.5.xpi";
@@ -117,8 +121,8 @@ in
       # This is not Firefox pointed at the system Tor SOCKS port.
       tor-browser
       thunderbird
-      tigervnc
-      tigerVncFit
+      tigervnc # Keep the original CLI for TigerVNC options and .tigervnc files.
+      vncFit
       file-roller
       imv
       tauon
@@ -134,9 +138,10 @@ in
       obs-studio
     ];
     xdg.desktopEntries.vncviewer = {
-      name = "TigerVNC";
+      name = "VNC Viewer (Wayland)";
       genericName = "Remote desktop viewer";
-      exec = "${tigerVncFit}/bin/tigervnc-fit";
+      comment = "Connect using vnc://host:port with local scaling";
+      exec = "${vncFit}/bin/vnc-fit";
       icon = "tigervnc";
       categories = [ "Network" "RemoteAccess" ];
     };
