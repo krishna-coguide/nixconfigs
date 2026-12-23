@@ -11,6 +11,7 @@ let
   elementNightly = import ./element-nightly.nix { inherit pkgs; };
   hermesDesktop = import ./hermes-desktop.nix { inherit pkgs; };
   tastytrade = import ./tastytrade.nix { inherit pkgs; };
+  tigerVncFit = import ./tigervnc-fit.nix { inherit pkgs; };
   browserAddon = pkgs.fetchurl {
     name = "keepassxc-browser-1.10.5.xpi";
     url = "https://addons.mozilla.org/firefox/downloads/file/5433959/keepassxc_browser-1.10.5.xpi";
@@ -117,6 +118,7 @@ in
       tor-browser
       thunderbird
       tigervnc
+      tigerVncFit
       file-roller
       imv
       tauon
@@ -131,6 +133,13 @@ in
       # Screen capture goes through the existing PipeWire/screencast portal.
       obs-studio
     ];
+    xdg.desktopEntries.vncviewer = {
+      name = "TigerVNC";
+      genericName = "Remote desktop viewer";
+      exec = "${tigerVncFit}/bin/tigervnc-fit";
+      icon = "tigervnc";
+      categories = [ "Network" "RemoteAccess" ];
+    };
     # Fix the pinned package's stale launcher command, preserving its metadata.
     xdg.dataFile."applications/tauonmb.desktop".source = pkgs.runCommand "tauonmb.desktop" { } ''
       substitute ${tauon}/share/applications/tauonmb.desktop "$out" \
