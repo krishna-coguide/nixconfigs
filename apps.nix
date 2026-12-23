@@ -116,6 +116,7 @@ in
       # This is not Firefox pointed at the system Tor SOCKS port.
       tor-browser
       thunderbird
+      tigervnc
       file-roller
       imv
       tauon
