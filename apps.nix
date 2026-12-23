@@ -14,6 +14,8 @@ let
   # GTK-VNC scales locally. Don't negotiate a new server resolution on tile changes.
   vncFit = pkgs.writeShellScriptBin "vnc-fit" ''
     export GDK_BACKEND=wayland
+    # Use GTK 3's EGL compositor on the default GPU, only for this viewer.
+    export GDK_GL=always
     exec ${pkgs.virt-viewer}/bin/remote-viewer --auto-resize=never "$@"
   '';
   browserAddon = pkgs.fetchurl {
